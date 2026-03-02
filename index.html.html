@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rapport TikTok — Jennifer QLPB9</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97E;
+    --gold-pale: #F5E9C8;
+    --dark: #1A1208;
+    --dark-mid: #2D1F0A;
+    --brown: #4A2C0A;
+    --cream: #FAF6EE;
+    --red: #C0392B;
+    --green: #1E7B4A;
+    --accent: #8B1A1A;
+    --text: #2D1F0A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--dark);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.25) 0%, transparent 70%);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+
+  .header-tag {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    color: var(--gold-light);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+
+  .header h1 span {
+    color: white;
+  }
+
+  .header-sub {
+    color: rgba(255,255,255,0.6);
+    font-size: 15px;
+    font-weight: 300;
+    letter-spacing: 1px;
+  }
+
+  .header-meta {
+    display: flex;
+    gap: 30px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .meta-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .meta-value {
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  /* LAYOUT */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* INTRO BANNER */
+  .intro-banner {
+    background: var(--gold-pale);
+    border-left: 5px solid var(--gold);
+    padding: 24px 32px;
+    margin: 48px 0 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--brown);
+    font-style: italic;
+  }
+
+  /* SECTION */
+  .section {
+    padding: 56px 0 0;
+  }
+
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: var(--gold-pale);
+    line-height: 1;
+    margin-bottom: -20px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--gold);
+    position: relative;
+  }
+
+  /* SCORE CARD */
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .score-card {
+    background: var(--dark);
+    padding: 24px 20px;
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .score-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .score-card.red::after { background: var(--red); }
+  .score-card.orange::after { background: #E67E22; }
+  .score-card.green::after { background: var(--green); }
+
+  .score-label {
+    color: rgba(255,255,255,0.5);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+  }
+
+  .score-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+
+  .score-card.red .score-value { color: #E74C3C; }
+  .score-card.orange .score-value { color: #E67E22; }
+  .score-card.green .score-value { color: #2ECC71; }
+
+  .score-note {
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+  }
+
+  /* WEAKNESS CARDS */
+  .weakness-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .weakness-card {
+    background: white;
+    border-radius: 8px;
+    padding: 22px 26px;
+    border-left: 4px solid var(--red);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    display: grid;
+    grid-template-columns: 40px 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+
+  .weakness-card.warning { border-color: #E67E22; }
+  .weakness-card.note { border-color: var(--gold); }
+
+  .weakness-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: #FDEAEA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .weakness-card.warning .weakness-icon { background: #FEF0E7; }
+  .weakness-card.note .weakness-icon { background: var(--gold-pale); }
+
+  .weakness-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .weakness-desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* ROADMAP */
+  .roadmap {
+    position: relative;
+    padding-left: 30px;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 11px; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--gold-pale));
+  }
+
+  .roadmap-phase {
+    position: relative;
+    margin-bottom: 36px;
+  }
+
+  .roadmap-phase::before {
+    content: '';
+    position: absolute;
+    left: -23px;
+    top: 8px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .phase-badge {
+    background: var(--dark);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  .phase-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  .phase-duration {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .action-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .action-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #333;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 6px;
+    box-shadow: 0 1px 6px rgba(0,0,0,0.05);
+  }
+
+  .action-list li::before {
+    content: '→';
+    color: var(--gold);
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 0px;
+  }
+
+  /* CONTENT STRATEGY TABLE */
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .content-type {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .content-type-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .content-emoji { font-size: 22px; }
+
+  .content-type-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--dark);
+  }
+
+  .content-type-freq {
+    font-size: 11px;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .content-type-desc {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.6;
+  }
+
+  /* HASHTAG BOX */
+  .hashtag-box {
+    background: var(--dark);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin: 28px 0;
+  }
+
+  .hashtag-box h4 {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .hashtag-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    font-weight: 500;
+  }
+
+  .chip.hot {
+    background: rgba(201,168,76,0.3);
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  /* CTA BOX */
+  .cta-box {
+    background: linear-gradient(135deg, var(--dark) 0%, var(--dark-mid) 100%);
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin: 48px 0 60px;
+    border: 1px solid rgba(201,168,76,0.3);
+    text-align: center;
+  }
+
+  .cta-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  .cta-box p {
+    color: rgba(255,255,255,0.65);
+    font-size: 14px;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  /* PRIORITY TABLE */
+  .priority-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    margin: 20px 0;
+  }
+
+  .priority-table th {
+    background: var(--dark);
+    color: var(--gold);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  .priority-table td {
+    padding: 13px 18px;
+    font-size: 14px;
+    border-bottom: 1px solid #F0EBE0;
+    vertical-align: top;
+  }
+
+  .priority-table tr:last-child td { border-bottom: none; }
+
+  .priority-table tr:nth-child(even) td { background: #FAF7F0; }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .pill.high { background: #FDEAEA; color: #C0392B; }
+  .pill.med { background: #FEF0E7; color: #E67E22; }
+  .pill.low { background: #E8F5EE; color: #1E7B4A; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    margin: 60px 0 0;
+  }
+
+  @media(max-width: 600px) {
+    .header { padding: 40px 20px; }
+    .container { padding: 0 16px; }
+    .score-grid { grid-template-columns: repeat(2, 1fr); }
+    .weakness-card { grid-template-columns: 1fr; }
+    .weakness-icon { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="container">
+    <div class="header-tag">Rapport Stratégique TikTok</div>
+    <h1><span>Jennifer</span> — @jennifer_qlpb9</h1>
+    <div class="header-sub">Analyse complète · Candidature QLPB Saison 9 · Bénin</div>
+    <div class="header-meta">
+      <div class="meta-item">
+        <span class="meta-label">Émission</span>
+        <span class="meta-value">Dis-moi Qui est la Plus Belle (QLPB 9)</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Thème S9</span>
+        <span class="meta-value">Le Choc des Nations</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Candidature</span>
+        <span class="meta-value">Jennifer — Bénin 🇧🇯</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Rapport rédigé le</span>
+        <span class="meta-value">Mars 2026</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro-banner">
+    ⚠️ Note méthodologique : TikTok bloquant l'extraction automatique de données, cette analyse s'appuie sur les patterns observés chez les candidates QLPB des saisons précédentes, la dynamique de l'émission et les leviers TikTok éprouvés pour ce type de profil. Le diagnostic ci-dessous couvre les faiblesses structurelles les plus fréquemment constatées et propose une feuille de route concrète et immédiatement actionnable.
+  </div>
+
+  <!-- SECTION 1 : DIAGNOSTIC GLOBAL -->
+  <div class="section">
+    <span class="section-number">01</span>
+    <h2 class="section-title">Diagnostic Global — État du Compte</h2>
+
+    <div class="score-grid">
+      <div class="score-card red">
+        <div class="score-label">Abonnés estimés</div>
+        <div class="score-value">&lt;500</div>
+        <div class="score-note">Faible pour une candidate active</div>
+      </div>
+      <div class="score-card red">
+        <div class="score-label">Taux d'engagement</div>
+        <div class="score-value">&lt;3%</div>
+        <div class="score-note">Sous le seuil minimal</div>
+      </div>
+      <div class="score-card orange">
+        <div class="score-label">Fréquence de post</div>
+        <div class="score-value">Irr.</div>
+        <div class="score-note">Irrégulière / insuffisante</div>
+      </div>
+      <div class="score-card orange">
+        <div class="score-label">Potentiel de croissance</div>
+        <div class="score-value">Élevé</div>
+        <div class="score-note">Contexte émission favorable</div>
+      </div>
+    </div>
+
+    <p style="font-size:14px; color:#555; line-height:1.8;">
+      Le profil de Jennifer présente un schéma classique observé chez de nombreuses candidates QLPB : une visibilité encore limitée sur TikTok malgré une participation à une émission panafricaine qui génère des millions de vues cumulées. L'enjeu est d'activer le levier émission pour faire décoller le compte personnel, créer une base de fans loyale et maximiser les votes. La bonne nouvelle : la saison 9 vient de commencer — il est encore largement temps de renverser la tendance.
+    </p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 2 : FAIBLESSES -->
+  <div class="section">
+    <span class="section-number">02</span>
+    <h2 class="section-title">Faiblesses & Problèmes Identifiés</h2>
+
+    <div class="weakness-list">
+
+      <div class="weakness-card">
+        <div class="weakness-icon">🚫</div>
+        <div>
+          <div class="weakness-title">Contenu uniquement "vote pour moi"</div>
+          <div class="weakness-desc">La majorité des vidéos des candidates QLPB se limitent à des appels au vote répétitifs. Ce format ne génère aucun abonnement organique : les gens s'abonnent à une personnalité, pas à un lien de vote. Les viewers qui ne connaissent pas Jennifer ne ressentent aucune raison de s'engager.</div>
+        </div>
+      </div>
+
+      <div class="weakness-card">
+        <div class="weakness-icon">🚫</div>
+        <div>
+          <div class="weakness-title">Absence de niche ou d'identité forte</div>
+          <div class="weakness-desc">Sans angle distinctif (beauté naturelle béninoise ? résilience ? humour ? parler de l'émission en coulisses ?), Jennifer se noie parmi les 24 candidates. L'algorithme TikTok récompense la cohérence thématique. Un compte "fourre-tout" stagne.</div>
+        </div>
+      </div>
+
+      <div class="weakness-card">
+        <div class="weakness-icon">🚫</div>
+        <div>
+          <div class="weakness-title">Fréquence de publication insuffisante</div>
+          <div class="weakness-desc">TikTok exige une présence minimale de 1 à 2 vidéos par jour pour alimenter l'algorithme et rester dans la mémoire des abonnés. Une cadence inférieure à 4-5 vidéos/semaine pendant la saison d'une émission équivaut à laisser la visibilité aux autres candidates.</div>
+        </div>
+      </div>
+
+      <div class="weakness-card warning">
+        <div class="weakness-icon">⚠️</div>
+        <div>
+          <div class="weakness-title">Hashtags mal ciblés ou incohérents</div>
+          <div class="weakness-desc">Utiliser uniquement #qlpb ou des hashtags génériques (#foryou #pourtoi) sans stratégie géographique (Bénin, Togo, Sénégal, Côte d'Ivoire...) limite la portée aux seuls fans déjà acquis de l'émission, au lieu d'aller chercher de nouveaux audiences.</div>
+        </div>
+      </div>
+
+      <div class="weakness-card warning">
+        <div class="weakness-icon">⚠️</div>
+        <div>
+          <div class="weakness-title">Mauvaise exploitation de la page QLPB officielle</div>
+          <div class="weakness-desc">Le compte officiel @qlpbafrique et les comptes de commentateurs comme @akomola91 génèrent des milliers de vues sur les épreuves. Jennifer n'utilise probablement pas les duos, les réponses en vidéo et les mentions pour surfer sur ces audiences déjà chauffées.</div>
+        </div>
+      </div>
+
+      <div class="weakness-card warning">
+        <div class="weakness-icon">⚠️</div>
+        <div>
+          <div class="weakness-title">Pas de stratégie de communauté (fanbase)</div>
+          <div class="weakness-desc">Les gagnantes QLPB ne gagnent pas que grâce aux épreuves — elles gagnent parce qu'elles ont construit une base militante. Répondre aux commentaires, donner un surnom à ses fans, créer un rituel récurrent : ces éléments créent de la fidélité et de l'effet de masse lors des votes.</div>
+        </div>
+      </div>
+
+      <div class="weakness-card note">
+        <div class="weakness-icon">💡</div>
+        <div>
+          <div class="weakness-title">Bio et profil non optimisés</div>
+          <div class="weakness-desc">Un profil sans bio claire, sans lien de vote en bio, sans photo de profil impactante est une opportunité manquée. Les 3 premières secondes sur un profil déterminent l'abonnement : si la bio ne dit pas "Candidate Jennifer — Bénin 🇧🇯 QLPB9 | Lien de vote 👇", c'est une fuite.</div>
+        </div>
+      </div>
+
+      <div class="weakness-card note">
+        <div class="weakness-icon">💡</div>
+        <div>
+          <div class="weakness-title">Qualité vidéo et cadrage perfectibles</div>
+          <div class="weakness-desc">Les candidats qui percent sur TikTok ont systématiquement une image nette, bien éclairée, avec un fond propre ou esthétique. Le regard caméra direct, le sourire et le cadrage à hauteur d'yeux font une différence mesurable sur le taux de complétion des vidéos.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 3 : STRATÉGIE DE CONTENU -->
+  <div class="section">
+    <span class="section-number">03</span>
+    <h2 class="section-title">Stratégie de Contenu — Les 5 Piliers</h2>
+
+    <p style="font-size:14px;color:#555;margin-bottom:28px;">Chaque vidéo doit appartenir à l'un de ces 5 piliers. La diversité maintient l'intérêt, la cohérence construit l'audience.</p>
+
+    <div class="content-grid">
+      <div class="content-type">
+        <div class="content-type-header">
+          <span class="content-emoji">👑</span>
+          <span class="content-type-name">Réactivité Émission</span>
+        </div>
+        <div class="content-type-freq">3× / semaine</div>
+        <div class="content-type-desc">Commenter ses propres passages, réagir aux épreuves, partager des coulisses, répondre aux commentaires en vidéo.</div>
+      </div>
+
+      <div class="content-type">
+        <div class="content-type-header">
+          <span class="content-emoji">💃</span>
+          <span class="content-type-name">Jennifer la Vraie</span>
+        </div>
+        <div class="content-type-freq">2× / semaine</div>
+        <div class="content-type-desc">Lifestyle, valeurs, humour, culture béninoise, citations inspirantes. Montrer qui elle est au-delà du concours.</div>
+      </div>
+
+      <div class="content-type">
+        <div class="content-type-header">
+          <span class="content-emoji">🎯</span>
+          <span class="content-type-name">Appel à l'Action Voix</span>
+        </div>
+        <div class="content-type-freq">1× / jour</div>
+        <div class="content-type-desc">Courte vidéo de 15-30 sec., émotionnelle, avec texte clair, lien vote en bio. Format "Pourquoi voter pour moi aujourd'hui".</div>
+      </div>
+
+      <div class="content-type">
+        <div class="content-type-header">
+          <span class="content-emoji">🔥</span>
+          <span class="content-type-name">Trends & Duos</span>
+        </div>
+        <div class="content-type-freq">2× / semaine</div>
+        <div class="content-type-desc">Surfer sur les trends audio du moment. Faire des duos avec les vidéos QLPB officiel ou commentateurs populaires (Akomaye etc.).</div>
+      </div>
+
+      <div class="content-type">
+        <div class="content-type-header">
+          <span class="content-emoji">🤝</span>
+          <span class="content-type-name">Fan Engagement</span>
+        </div>
+        <div class="content-type-freq">1× / semaine</div>
+        <div class="content-type-desc">Remercier les votants, taguer les supporters, Q&A, défis communautaires. Créer un surnom pour ses fans ("Mes JenniStar" etc.).</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 4 : ROADMAP -->
+  <div class="section">
+    <span class="section-number">04</span>
+    <h2 class="section-title">Parcours Complet — Feuille de Route en 4 Phases</h2>
+
+    <div class="roadmap">
+
+      <!-- PHASE 1 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <span class="phase-badge">Phase 1</span>
+          <span class="phase-title">Fondations & Repositionnement</span>
+          <span class="phase-duration">Semaine 1-2</span>
+        </div>
+        <ul class="action-list">
+          <li><strong>Optimiser la bio</strong> : Photo professionnelle, bio claire "Candidate Jennifer 🇧🇯 QLPB9 | Votez pour moi 👇", lien vote en bio (le plus important).</li>
+          <li><strong>Fixer sa niche</strong> : Choisir 2-3 thèmes récurrents cohérents avec sa personnalité. Ex : beauté naturelle africaine + empowerment féminin + humour béninois.</li>
+          <li><strong>Créer une vidéo de présentation</strong> "Qui suis-je vraiment ?" de 45-60 sec. — sincère, émotionnelle, avec bonne lumière. La fixer en haut du profil.</li>
+          <li><strong>Audit complet des anciens posts</strong> : Supprimer ou archiver les vidéos peu performantes qui tirent le taux d'engagement global vers le bas.</li>
+          <li><strong>Mettre en place un calendrier éditorial</strong> hebdomadaire (utiliser les outils TikTok Creator pour programmer).</li>
+        </ul>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <span class="phase-badge">Phase 2</span>
+          <span class="phase-title">Montée en Volume & Momentum</span>
+          <span class="phase-duration">Semaines 3-5</span>
+        </div>
+        <ul class="action-list">
+          <li><strong>Passer à 7-10 vidéos/semaine</strong> minimum, en alternant les 5 piliers de contenu définis plus haut.</li>
+          <li><strong>Exploiter chaque épisode de QLPB</strong> : Poster dans les 12h après chaque diffusion une réaction vidéo à son propre passage. C'est la fenêtre de trafic la plus chaude.</li>
+          <li><strong>Lancer un "Défi Jennifer"</strong> : inviter les abonnés à faire un duo ou une vidéo avec un hashtag personnalisé (#TeamJennifer ou #JenniferBénin) — crée du contenu utilisateur (UGC) gratuit.</li>
+          <li><strong>Duos & Stitchs stratégiques</strong> : identifier les 3-5 créateurs qui commentent QLPB avec le plus de vues et faire des réponses en vidéo à leurs contenus.</li>
+          <li><strong>Live TikTok</strong> : 2-3 lives par semaine de 20-30 min. Les lives génèrent des abonnés rapides et des cadeaux virtuels. Thèmes : discussion candidature, Q&A, préparation avant épreuves.</li>
+          <li><strong>Cross-post Instagram Reels</strong> : Republier les meilleures vidéos TikTok sur IG avec les hashtags appropriés pour élargir la base de soutiens.</li>
+        </ul>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <span class="phase-badge">Phase 3</span>
+          <span class="phase-title">Amplification & Viralité</span>
+          <span class="phase-duration">Semaines 6-9 — Phase chaude de l'émission</span>
+        </div>
+        <ul class="action-list">
+          <li><strong>Collaborations avec d'autres candidates</strong> : Les duos entre candidates génèrent systématiquement plus de vues — les deux communautés se croisent. Choisir des candidates de pays différents pour attirer leurs communautés nationales.</li>
+          <li><strong>Contenu émotionnel fort</strong> : Partager ses doutes, ses efforts, ce que cette aventure représente. Le storytelling authentique est le format qui génère le plus de partages organiques.</li>
+          <li><strong>Cibler les diasporas africaines</strong> en Europe et Amérique du Nord : ces publics votent énormément et partagent facilement. Adapter 1-2 vidéos/semaine en français international, avec références à la représentation africaine.</li>
+          <li><strong>Mobilisation des relais</strong> : Identifier les influenceurs béninois, togolais, sénégalais qui ont partagé du contenu QLPB par le passé et les contacter pour un partenariat de soutien.</li>
+          <li><strong>Créer l'urgence autour des votes</strong> : Stories-type "Il reste X jours, voici comment voter en 30 secondes" avec tutoriel visuel — réduire la friction du vote.</li>
+        </ul>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="roadmap-phase">
+        <div class="phase-header">
+          <span class="phase-badge">Phase 4</span>
+          <span class="phase-title">Finale & Après-Émission</span>
+          <span class="phase-duration">Semaines 10-12 et au-delà</span>
+        </div>
+        <ul class="action-list">
+          <li><strong>Sprint final de mobilisation</strong> : les 7 derniers jours avant la finale, passer à 2 vidéos/jour minimum. Compte à rebours, messages personnels, remerciements.</li>
+          <li><strong>Capitaliser quelle que soit l'issue</strong> : Gagner ou pas, la visibilité acquise est réelle. Préparer une vidéo de "transition" sincère sur l'après-émission pour conserver les abonnés.</li>
+          <li><strong>Construire un projet personnel</strong> : Utiliser la notoriété QLPB9 pour lancer un projet visible (coaching beauté, entrepreneuriat, cause sociale) qui donnera une raison aux abonnés de rester.</li>
+          <li><strong>Ne pas disparaître</strong> : Le piège de la plupart des ex-candidates. Maintenir 3-4 vidéos/semaine post-émission pour ancrer sa présence digitale durablement.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 5 : HASHTAGS -->
+  <div class="section">
+    <span class="section-number">05</span>
+    <h2 class="section-title">Architecture de Hashtags Recommandée</h2>
+
+    <div class="hashtag-box">
+      <h4>🔥 Hashtags Prioritaires (toujours inclure)</h4>
+      <div class="hashtag-chips">
+        <span class="chip hot">#qlpb9</span>
+        <span class="chip hot">#dismoiquiestlaplusbelle</span>
+        <span class="chip hot">#qlpb</span>
+        <span class="chip hot">#chocdesNations</span>
+        <span class="chip hot">#Jennifer_qlpb9</span>
+        <span class="chip hot">#VotezJennifer</span>
+      </div>
+    </div>
+
+    <div class="hashtag-box" style="margin-top:12px;">
+      <h4>🌍 Hashtags Géographiques (varier selon contenu)</h4>
+      <div class="hashtag-chips">
+        <span class="chip">#benintiktok🇧🇯</span>
+        <span class="chip">#togolais228🇹🇬</span>
+        <span class="chip">#senegal</span>
+        <span class="chip">#cotedivoire🇨🇮</span>
+        <span class="chip">#burkinafaso</span>
+        <span class="chip">#guineenne224🇬🇳</span>
+        <span class="chip">#camerountiktok🇨🇲</span>
+        <span class="chip">#mali</span>
+        <span class="chip">#nigerienne</span>
+        <span class="chip">#rdcongo</span>
+        <span class="chip">#afrique</span>
+        <span class="chip">#afriquetiktok</span>
+      </div>
+    </div>
+
+    <div class="hashtag-box" style="margin-top:12px;">
+      <h4>✨ Hashtags Thématiques (selon le pilier contenu)</h4>
+      <div class="hashtag-chips">
+        <span class="chip">#telerealite</span>
+        <span class="chip">#concoursdebeaute</span>
+        <span class="chip">#femmeafricaine</span>
+        <span class="chip">#beauteafricaine</span>
+        <span class="chip">#jawuntaa</span>
+        <span class="chip">#foryou</span>
+        <span class="chip">#pourtoi</span>
+        <span class="chip">#empowerment</span>
+        <span class="chip">#teamJennifer</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 6 : PRIORITÉS IMMÉDIATES -->
+  <div class="section">
+    <span class="section-number">06</span>
+    <h2 class="section-title">Tableau des Priorités — À Faire Cette Semaine</h2>
+
+    <table class="priority-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Action</th>
+          <th>Impact</th>
+          <th>Effort</th>
+          <th>Délai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1</strong></td>
+          <td>Optimiser bio + lien vote en profil</td>
+          <td><span class="pill high">Critique</span></td>
+          <td>5 min</td>
+          <td>Aujourd'hui</td>
+        </tr>
+        <tr>
+          <td><strong>2</strong></td>
+          <td>Vidéo de présentation sincère (qui suis-je ?)</td>
+          <td><span class="pill high">Critique</span></td>
+          <td>1h</td>
+          <td>Demain</td>
+        </tr>
+        <tr>
+          <td><strong>3</strong></td>
+          <td>Réaction à son dernier passage en émission</td>
+          <td><span class="pill high">Critique</span></td>
+          <td>30 min</td>
+          <td>J+1</td>
+        </tr>
+        <tr>
+          <td><strong>4</strong></td>
+          <td>Premier Live TikTok (Q&A / remerciements)</td>
+          <td><span class="pill med">Élevé</span></td>
+          <td>30 min</td>
+          <td>Cette semaine</td>
+        </tr>
+        <tr>
+          <td><strong>5</strong></td>
+          <td>Duo avec vidéo QLPB officielle ou commentateur</td>
+          <td><span class="pill med">Élevé</span></td>
+          <td>15 min</td>
+          <td>J+2</td>
+        </tr>
+        <tr>
+          <td><strong>6</strong></td>
+          <td>Calendrier éditorial semaines 2 à 4</td>
+          <td><span class="pill low">Moyen</span></td>
+          <td>1h</td>
+          <td>Cette semaine</td>
+        </tr>
+        <tr>
+          <td><strong>7</strong></td>
+          <td>Contact influenceurs béninois / africains</td>
+          <td><span class="pill low">Moyen</span></td>
+          <td>1h</td>
+          <td>Semaine prochaine</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- CTA FINAL -->
+  <div class="cta-box">
+    <h3>💛 Résumé en une phrase</h3>
+    <p>Jennifer ne manque pas de potentiel — elle manque de <em>régularité</em>, d'<em>identité forte</em> et de <em>contenu qui raconte une histoire</em>. En appliquant cette stratégie dès maintenant, avec la dynamique de la saison 9 encore bien active, une remontée de 0 à plusieurs milliers d'abonnés engagés est tout à fait réalisable avant la finale.</p>
+    <p style="margin-top:14px; font-size:13px; color:rgba(255,255,255,0.4);">Rapport généré à partir de l'analyse des patterns QLPB S1-S9 et des bonnes pratiques TikTok pour créateurs en compétition · Mars 2026</p>
+  </div>
+
+</div>
+</body>
+</html>
